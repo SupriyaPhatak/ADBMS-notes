@@ -1,0 +1,152 @@
+1.
+CREATE DATABASE CompanyDB;
+
+SHOW DATABASES;
+
+2.
+USE CompanyDB;
+
+CREATE TABLE Employees (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50),
+    Salary DECIMAL(10,2),
+    JoinDate DATE
+);
+
+
+DESCRIBE Employees;
+
+3.
+CREATE TABLE Departments (
+    DeptID INT PRIMARY KEY,
+    DeptName VARCHAR(100)
+);
+
+
+DESCRIBE Departments;
+
+4.
+ALTER TABLE Employees
+ADD Email VARCHAR(100);
+
+
+DESCRIBE Employees;
+
+5.
+ALTER TABLE Departments
+ADD dept_location VARCHAR(100);
+
+
+DESCRIBE Departments;
+
+6.
+ALTER TABLE Employees
+ADD Phone VARCHAR(15);
+
+
+ALTER TABLE Employees
+MODIFYt Phone VARCHAR(15) NOT NULL;
+
+
+DESCRIBE Employees;
+
+7.
+ALTER TABLE Employees
+MODIFY EmpName VARCHAR(100);
+
+DESCRIBE Employees;
+
+8.
+
+ALTER TABLE Departments
+DROP PRIMARY KEY;
+
+DESCRIBE Departments;
+
+CREATE UNIQUE INDEX uq_deptid
+ON Departments (DeptID);
+
+9.
+
+ALTER TABLE Employees
+ADD DeptID INT;
+
+
+ALTER TABLE Employees
+ADD CONSTRAINT fk_employee_department
+FOREIGN KEY (DeptID)
+REFERENCES Departments (DeptID);
+
+
+SHOW CREATE TABLE Employees;
+
+CONSTRAINT `fk_employee_department`
+FOREIGN KEY (`DeptID`)
+REFERENCES `Departments` (`DeptID`)
+
+10.
+
+ALTER TABLE Employees
+RENAME COLUMN EmpName TO EmployeeName;
+
+DESCRIBE Employees;
+
+11.
+
+ALTER TABLE Employees
+ADD Age INT;
+
+ALTER TABLE Employees
+ADD CONSTRAINT chk_employee_age
+CHECK (Age BETWEEN 18 AND 100);
+
+ALTER TABLE Employees
+ADD CONSTRAINT chk_employee_salary
+CHECK (Salary >= 0);
+
+
+SHOW CREATE TABLE Employees;
+
+INSERT INTO Employees
+(EmpID, EmployeeName, Salary, JoinDate, Phone, Age)
+VALUES
+(101, 'Amit', -5000, '2026-01-10', '9876543210', 25);
+
+12.
+
+ALTER TABLE Employees
+DROP COLUMN Phone;
+
+DESCRIBE Employees;
+
+13.
+
+RENAME TABLE Employees TO EmployeeDetails;
+
+SHOW TABLES;
+14.
+
+ALTER TABLE EmployeeDetails
+DROP CHECK chk_employee_age;
+
+ALTER TABLE EmployeeDetails
+DROP CHECK chk_employee_salary;
+
+SHOW CREATE TABLE EmployeeDetails;
+15.
+
+ALTER TABLE EmployeeDetails
+DROP FOREIGN KEY fk_employee_department;
+
+DROP TABLE Departments;
+
+SHOW TABLES;
+
+16.
+
+DROP DATABASE CompanyDB;
+
+SHOW DATABASES;
+
+
+
