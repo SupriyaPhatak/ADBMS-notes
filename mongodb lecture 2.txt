@@ -1,0 +1,882 @@
+
+
+15/12/2026 lecture
+
+
+
+test> show dbs
+admin     40.00 KiB
+company  144.00 KiB
+config    36.00 KiB
+local     40.00 KiB
+test> use company
+switched to db company
+company> show collections
+Department
+Employee
+company> db.Employee.find()
+][
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({Age:{$gte:15, $lte:30}})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({$and:[{Age:25},{Name:'Ram'}]}).pretty()
+
+company> db.Employee.find({$and:[{Age:30},{Name:'Ram'}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  }
+]
+company> db.Employee.find({$or:[{Age:30},{Name:'Ram'}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  }
+]
+company> db.Employee.find({$or:[{Age:25},{Name:'Ram'}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  }
+]
+company> db.Employee.find({$nor:[{Age:25},{Name:'Ram'}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({$nor:[{age:25},{Name:'Ram'}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({}).skip(2).limt(2)
+TypeError: db.Employee.fi ... kip(2).limt is not a function
+company> db.Employee.find({}).skip(2).limt(2);
+TypeError: db.Employee.fi ... kip(2).limt is not a function
+company> db.Employee.find({}).skip(2).limit(2)
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  }
+]
+company> db.Employee.find({}).skip(1).limit(5)
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({}).sort({salary:1})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({}).sort({salary:-1})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({}).sort({salary:-1})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.find({}).sort({Salary:-1})
+[
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  }
+]
+company> db.Employee.find({}).sort({Salary:1})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running' ]
+  }
+]
+company> db.Employee.aggregate([{$group:{_id:'Name', count:{$sum:1}}}])
+[ { _id: 'Name', count: 5 } ]
+company> db.Employee.aggregate([{$group:{_id:'$Name', count:{$sum:1}}}])
+[
+  { _id: 'Poonam', count: 1 },
+  { _id: 'Arjit', count: 1 },
+  { _id: 'Ram', count: 1 },
+  { _id: 'Aditya', count: 1 },
+  { _id: 'Priya', count: 1 }
+]
+
+company> db.Employee.updateOne({Name:'Poonam'}, {$push:{Hobbies:'Basketball'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.Employee.updateOne({Name:'Ram'}, {$push:{Hobbies:'Skating'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.Employee.find({Name:'Ram'})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating' ]
+  }
+]
+company> db.Employee.find({Name:'Poonam'})
+[
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball' ]
+  }
+]
+company> db.Employee.updateMany({}, {$push:{Hobbies:'Skating'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running', 'Skating' ]
+  }
+]
+company> db.Employee.updateMany({name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:$each:['Photography']}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:86)
+
+> 1 | db.Employee.updateMany({name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:$each:['Photography']}})
+    |                                                                                       ^
+  2 |
+
+company> db.Employee.updateMany({name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:$each:['Photography']}}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:86)
+
+> 1 | db.Employee.updateMany({name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:$each:['Photography']}}})
+    |                                                                                       ^
+  2 |
+
+company> db.Employee.updateMany({name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:{$each:['Photography']}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+company> db.Employee.updateMany({Name:{$in:['Priya','Arjit', 'Aditya']}}, {$push:{Hobbies:{$each:['Photography']}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running', 'Skating', 'Photography' ]
+  }
+]
+company> db.Employee.find({$expr:{$gt[$size:'$Hobbies',3]}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:28)
+
+> 1 | db.Employee.find({$expr:{$gt[$size:'$Hobbies',3]}})
+    |                             ^
+  2 |
+
+company> db.Employee.find({$expr:{$gt{[$size:'$Hobbies'},3]}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:28)
+
+> 1 | db.Employee.find({$expr:{$gt{[$size:'$Hobbies'},3]}})
+    |                             ^
+  2 |
+
+company> db.Employee.find({$expr:{$gt[{$size:'$Hobbies'},3]}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:28)
+
+> 1 | db.Employee.find({$expr:{$gt[{$size:'$Hobbies'},3]}})
+    |                             ^
+  2 |
+
+company> db.Employee.find({$expr:{$gt:[{$size:'$Hobbies'},3]}})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running', 'Skating', 'Photography' ]
+  }
+]
+company> db.Employee.find({$expr:{$lt:[{$size:'$Hobbies'},4]}})
+
+company> db.Employee.find({$expr:{$lt:[{$size:'$Hobbies'},1]}})
+
+company> db.Employee.updateOne({Name:'Ram'}, {$push:{Hobbies:'swimming'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company> db.Employee.find({$expr:{$lt:[{$size:'$Hobbies'},5]}})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running', 'Skating', 'Photography' ]
+  }
+]
+
+company> db.Employee.find({$expr:{$lte:[{$size:'$Hobbies'},5]}})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating', 'Skating', 'swimming' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bd'),
+    ID: 2,
+    Name: 'Arjit',
+    age: 25,
+    Salary: 60101,
+    Hobbies: [ 'playinggames', 'singing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650be'),
+    ID: 3,
+    Name: 'Aditya',
+    age: 30,
+    Salary: 10100,
+    Hobbies: [ 'playinggames', 'dancing', 'Skating', 'Photography' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650bf'),
+    ID: 4,
+    Name: 'Poonam',
+    Address: { City: 'Pune', State: 'MH' },
+    Age: 25,
+    Salary: 15100,
+    idcards: { haspancard: false, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'reading', 'Basketball', 'Skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8d8f7640fb59a23650c0'),
+    ID: 5,
+    Name: 'Priya',
+    Address: { city: 'Nashik', State: 'MH' },
+    Age: 15,
+    Salary: 150100,
+    idcards: { haspancard: false, hasadharcard: false },
+    Hobbies: [ 'playinggames', 'running', 'Skating', 'Photography' ]
+  }
+]
+company> db.Employee.find({$expr:{$gte:[{$size:'$Hobbies'},5]}})
+[
+  {
+    _id: ObjectId('6b1b8b737640fb59a23650bc'),
+    ID: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30101,
+    idcards: { haspancard: true, hasadharcard: true },
+    Hobbies: [ 'playinggames', 'cooking', 'Skating', 'Skating', 'swimming' ]
+  }
+]
+company>
+
